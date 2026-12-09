@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # 1. Ваш FastAPI-сервис
+  metrics_api:
+    build: .                      # Собирает образ из Dockerfile в текущей папке
+    container_name: metrics_api   # Имя контейнера
+    ports:
+      - "8000:8000"               # Пробрасываем порт 8000 на вашу Windows-машину
+    restart: unless-stopped       # Автоматический перезапуск при сбоях
+
+  # 2. Официальный образ Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus_lab
+    ports:
+      - "9090:9090"               # Веб-интерфейс Prometheus будет доступен на порту 9090
+    volumes:
+      # Пробрасываем файл конфигурации внутрь контейнера
+      - ./prometheus_lab/prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - metrics_api               # Гарантирует, что metrics_api запустится первым
+    restart: unless-stopped
