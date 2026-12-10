@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY xmlrpc_server.py .
+
+RUN pip install --no-cache-dir pandas
+
+EXPOSE 8008
+
+CMD ["python","-u", "xmlrpc_server.py"]

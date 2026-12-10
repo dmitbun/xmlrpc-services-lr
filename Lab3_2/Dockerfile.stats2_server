@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY xmlrpc_stats2_server.py .
+
+EXPOSE 8038
+
+CMD ["python", "-u", "xmlrpc_stats2_server.py"]
